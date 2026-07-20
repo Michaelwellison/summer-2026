@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06080f">
+<title>Summer 2026 &middot; For Ann</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#06080f;
+    --navy:#0a1020;
+    --navy2:#0e1730;
+    --gold:#d8b878;
+    --gold-hi:#f0dca8;
+    --cream:#f6f1e6;
+    --muted:rgba(246,241,230,.62);
+    --hairline:rgba(216,184,120,.22);
+    --serif:'Playfair Display',Georgia,serif;
+    --sans:'Inter',-apple-system,'Helvetica Neue',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--sans);
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--gold);color:var(--ink)}
+  img{max-width:100%;display:block}
+  a{color:var(--gold);text-decoration:none}
+
+  .overline{
+    font-family:var(--sans);font-size:.68rem;font-weight:600;
+    letter-spacing:.34em;text-transform:uppercase;color:var(--gold);
+  }
+  .chip{
+    display:inline-flex;align-items:center;gap:.45em;
+    border:1px solid var(--hairline);border-radius:999px;
+    padding:.34em 1em;font-size:.7rem;font-weight:500;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--gold-hi);
+    background:rgba(6,8,15,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+
+  /* ---------- photo frames + fallback ---------- */
+  .ph{position:relative;overflow:hidden;background:linear-gradient(150deg,#101a38 0%,#0a1020 45%,#2a2438 80%,#4a3a2a 100%)}
+  .ph::after{
+    content:attr(data-place);
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:var(--serif);font-style:italic;font-size:1.4rem;color:rgba(216,184,120,.4);
+    pointer-events:none;opacity:0;transition:opacity .4s;
+  }
+  .ph.noimg::after{opacity:1}
+  .ph img{width:100%;height:100%;object-fit:cover}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;height:100vh;height:100svh;min-height:560px;display:flex;align-items:flex-end}
+  .hero .ph{position:absolute;inset:0}
+  .hero .ph img{transform:scale(1.06);animation:heroDrift 24s ease-in-out infinite alternate}
+  @keyframes heroDrift{from{transform:scale(1.06) translateY(0)}to{transform:scale(1.12) translateY(-1.6%)}}
+  .hero .veil{position:absolute;inset:0;background:
+    linear-gradient(180deg,rgba(6,8,15,.55) 0%,rgba(6,8,15,.15) 35%,rgba(6,8,15,.55) 70%,rgba(6,8,15,.96) 100%)}
+  .hero-inner{position:relative;width:100%;max-width:1060px;margin:0 auto;padding:0 24px calc(56px + env(safe-area-inset-bottom))}
+  .hero-inner .overline{display:block;margin-bottom:14px}
+  .hero h1{
+    font-family:var(--serif);font-weight:800;color:var(--cream);
+    font-size:clamp(3.4rem,15vw,8.5rem);line-height:.95;letter-spacing:.01em;
+    text-shadow:0 4px 40px rgba(0,0,0,.5);
+  }
+  .hero h1 em{font-style:italic;font-weight:600;color:var(--gold-hi)}
+  .hero .routeline{
+    margin-top:18px;font-family:var(--serif);font-style:italic;
+    font-size:clamp(1.05rem,4vw,1.5rem);color:var(--muted);
+  }
+  .hero .routeline b{font-style:normal;font-weight:500;color:var(--cream)}
+  .hero .routeline .sep{color:var(--gold);font-style:normal;padding:0 .3em}
+  .hero .dates{margin-top:10px;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+
+  .count{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+  .count .cell{
+    min-width:74px;padding:12px 10px;text-align:center;
+    border:1px solid var(--hairline);border-radius:12px;
+    background:rgba(6,8,15,.5);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  }
+  .count .num{font-family:var(--serif);font-weight:700;font-size:1.9rem;color:var(--gold-hi);line-height:1;font-variant-numeric:tabular-nums}
+  .count .lab{margin-top:6px;font-size:.58rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .count-caption{margin-top:10px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .scrollcue{
+    position:absolute;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    color:var(--gold);opacity:.8;animation:bob 2.2s ease-in-out infinite;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+  /* ---------- route strip ---------- */
+  .route{padding:64px 0 58px;border-top:1px solid rgba(216,184,120,.12);border-bottom:1px solid rgba(216,184,120,.12);
+    background:linear-gradient(180deg,var(--ink),#080d1c 50%,var(--ink))}
+  .route .overline{text-align:center;display:block;margin-bottom:34px}
+  .route-scroll{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .route-scroll::-webkit-scrollbar{display:none}
+  .route-track{position:relative;display:flex;justify-content:space-between;min-width:760px;max-width:1100px;margin:0 auto;padding:0 40px}
+  .route-track::before{
+    content:"";position:absolute;top:9px;left:60px;right:60px;height:1px;
+    background:linear-gradient(90deg,transparent,var(--hairline) 8%,var(--hairline) 92%,transparent);
+  }
+  .route-track .flyer{
+    position:absolute;top:5px;left:60px;width:9px;height:9px;border-radius:50%;
+    background:var(--gold-hi);box-shadow:0 0 14px 3px rgba(216,184,120,.75);
+    animation:fly 16s linear infinite;
+  }
+  @keyframes fly{0%{left:6%}100%{left:94%}}
+  .stop{position:relative;z-index:1;background:none;border:none;cursor:pointer;text-align:center;padding:0 6px;font-family:var(--sans);display:flex;flex-direction:column;align-items:center}
+  .stop .dot{
+    width:11px;height:11px;margin:4px auto 10px;border-radius:50%;
+    border:1px solid var(--gold);background:var(--ink);
+    animation:pulse 3s ease-in-out infinite;animation-delay:var(--d,0s);
+  }
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(216,184,120,.5)}50%{box-shadow:0 0 0 7px rgba(216,184,120,0)}}
+  .stop .city{font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--cream)}
+  .stop .when{margin-top:3px;font-size:.62rem;letter-spacing:.12em;color:var(--muted)}
+  .stop:hover .city,.stop:focus-visible .city{color:var(--gold-hi)}
+  .stop:hover .dot{background:var(--gold)}
+
+  /* ---------- chapters ---------- */
+  .chapter{position:relative}
+  .ch-hero{position:relative;height:74vh;min-height:440px;display:flex;align-items:flex-end;cursor:pointer}
+  .ch-hero .ph{position:absolute;inset:0}
+  .ch-hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,15,.62) 0%,rgba(6,8,15,.08) 40%,rgba(6,8,15,.55) 78%,var(--ink) 100%)}
+  .ch-head{position:relative;width:100%;max-width:1060px;margin:0 auto;padding:0 24px 40px}
+  .ch-num{
+    font-family:var(--serif);font-style:italic;font-weight:500;
+    font-size:clamp(4rem,16vw,7rem);line-height:1;color:transparent;
+    -webkit-text-stroke:1px rgba(216,184,120,.5);
+    position:absolute;right:18px;bottom:34px;opacity:.85;pointer-events:none;
+  }
+  .ch-head .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .ch-head h2{font-family:var(--serif);font-weight:800;font-size:clamp(2.6rem,10vw,5rem);line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.55)}
+  .ch-head .kicker{margin-top:8px;font-family:var(--serif);font-style:italic;font-size:clamp(1rem,3.6vw,1.3rem);color:var(--muted)}
+
+  .ch-body{max-width:1060px;margin:0 auto;padding:44px 24px 82px}
+  .hotel{border-left:2px solid var(--gold);padding:6px 0 8px 20px;margin-bottom:40px}
+  .hotel .overline{display:block;margin-bottom:8px}
+  .hotel h3{font-family:var(--serif);font-weight:700;font-size:1.7rem;line-height:1.15}
+  .hotel h3 + h3{margin-top:14px}
+  .hotel p{margin-top:6px;color:var(--muted);font-size:.98rem;max-width:56ch}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:44px}
+  .card{
+    border:1px solid rgba(216,184,120,.16);border-radius:16px;padding:22px 20px;
+    background:linear-gradient(160deg,rgba(216,184,120,.06),rgba(216,184,120,.015) 55%,transparent);
+    transition:border-color .3s,transform .3s;
+  }
+  .card:hover{border-color:rgba(216,184,120,.4);transform:translateY(-2px)}
+  .card svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;margin-bottom:14px}
+  .card h4{font-family:var(--serif);font-weight:700;font-size:1.12rem;margin-bottom:6px;color:var(--gold-hi)}
+  .card p{font-size:.9rem;color:var(--muted)}
+
+  .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:44px}
+  .gallery .ph{border-radius:14px;aspect-ratio:4/3;cursor:pointer;transition:transform .35s}
+  .gallery .ph:hover{transform:scale(1.015)}
+  .gallery .ph img{transition:transform .6s}
+  .gallery .ph:hover img{transform:scale(1.06)}
+
+  .days{border-top:1px solid rgba(216,184,120,.18)}
+  .days-title{padding:20px 0 4px;font-size:.68rem;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+  details{border-bottom:1px solid rgba(216,184,120,.13)}
+  summary{
+    list-style:none;display:flex;align-items:baseline;gap:14px;
+    padding:16px 34px 16px 2px;cursor:pointer;position:relative;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    font-family:var(--serif);font-size:1.3rem;color:var(--gold);transition:transform .3s;
+  }
+  details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  summary .d{flex:none;width:90px;white-space:nowrap;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  summary .t{font-family:var(--serif);font-weight:700;font-size:1.06rem;color:var(--cream)}
+  details p{padding:0 8px 20px 104px;color:var(--muted);font-size:.94rem;max-width:70ch}
+  @media (max-width:560px){
+    summary{flex-direction:column;gap:4px}
+    summary .d{width:auto;white-space:nowrap}
+    details p{padding-left:2px}
+  }
+
+  /* ---------- closing ---------- */
+  .closing{position:relative;min-height:96vh;display:flex;align-items:center;justify-content:center;text-align:center}
+  .closing .ph{position:absolute;inset:0}
+  .closing .veil{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,8,15,.42) 0%,rgba(6,8,15,.88) 100%)}
+  .closing .inner{position:relative;padding:80px 24px}
+  .closing h2{font-family:var(--serif);font-weight:800;font-size:clamp(2.4rem,9vw,5rem);line-height:1.12}
+  .closing h2 em{font-style:italic;font-weight:600;color:var(--gold-hi)}
+  .closing .heart{margin:30px auto 0;width:44px;height:44px;stroke:var(--gold);fill:rgba(216,184,120,.18);stroke-width:1.3;animation:beat 2.4s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.12)}24%{transform:scale(1)}}
+  .closing .sig{margin-top:22px;font-family:var(--serif);font-style:italic;font-size:1.15rem;color:var(--muted)}
+
+  footer{padding:34px 24px 60px;text-align:center}
+  footer p{font-size:.66rem;line-height:1.9;color:rgba(246,241,230,.34);max-width:640px;margin:0 auto}
+  footer a{color:rgba(216,184,120,.55)}
+
+  /* ---------- side dots ---------- */
+  .dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
+  .dots a{display:block;width:7px;height:7px;border-radius:50%;background:rgba(246,241,230,.28);transition:all .3s}
+  .dots a.on{background:var(--gold);box-shadow:0 0 8px rgba(216,184,120,.8);transform:scale(1.35)}
+
+  /* ---------- lightbox ---------- */
+  .lightbox{
+    position:fixed;inset:0;z-index:100;background:rgba(4,6,12,.94);
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;
+    opacity:0;pointer-events:none;transition:opacity .3s;padding:22px;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto}
+  .lightbox img{max-width:100%;max-height:82vh;object-fit:contain;border-radius:8px;box-shadow:0 20px 80px rgba(0,0,0,.7)}
+  .lightbox .cap{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:.95rem}
+  .lightbox .x{
+    position:absolute;top:calc(14px + env(safe-area-inset-top));right:20px;
+    background:none;border:1px solid var(--hairline);border-radius:50%;
+    width:40px;height:40px;color:var(--gold);font-size:1.2rem;cursor:pointer;line-height:1;
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  @media (max-width:480px){
+    .overline{font-size:.6rem;letter-spacing:.22em}
+    .hero .routeline{font-size:.98rem}
+    .hero .routeline .sep{padding:0 .12em}
+    .count{gap:8px;flex-wrap:nowrap}
+    .count .cell{min-width:0;flex:1;padding:11px 4px}
+    .count .num{font-size:1.6rem}
+    .count .lab{font-size:.52rem;letter-spacing:.16em}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .hero .ph img,.flyer,.stop .dot,.closing .heart,.scrollcue{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- side nav dots -->
+<nav class="dots" aria-label="Sections">
+  <a href="#top" data-sec="top" aria-label="Top"></a>
+  <a href="#hvar" data-sec="hvar" aria-label="Hvar"></a>
+  <a href="#dolomites" data-sec="dolomites" aria-label="Dolomites"></a>
+  <a href="#mykonos" data-sec="mykonos" aria-label="Mykonos"></a>
+  <a href="#bangkok" data-sec="bangkok" aria-label="Bangkok"></a>
+  <a href="#phuket" data-sec="phuket" aria-label="Phuket"></a>
+  <a href="#finale" data-sec="finale" aria-label="Bangkok finale"></a>
+  <a href="#end" data-sec="end" aria-label="The end"></a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="top">
+  <div class="ph" data-place="The Aegean">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Sunset_of_Mykonos.jpg/1920px-Sunset_of_Mykonos.jpg"
+         alt="Golden sunset over Little Venice, Mykonos" fetchpriority="high"
+         onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+  </div>
+  <div class="veil"></div>
+  <div class="hero-inner">
+    <span class="overline">For Ann &middot; A month, four countries, one us</span>
+    <h1>Summer <em>2026</em></h1>
+    <div class="routeline"><b>Croatia</b> <span class="sep">&rarr;</span> <b>Dolomites</b> <span class="sep">&rarr;</span> <b>Mykonos</b> <span class="sep">&rarr;</span> <b>Thailand</b></div>
+    <div class="dates">July 30 &ndash; August 24, 2026</div>
+    <div class="count" id="count" aria-label="Countdown to departure">
+      <div class="cell"><div class="num" id="cd-d">--</div><div class="lab">Days</div></div>
+      <div class="cell"><div class="num" id="cd-h">--</div><div class="lab">Hours</div></div>
+      <div class="cell"><div class="num" id="cd-m">--</div><div class="lab">Minutes</div></div>
+      <div class="cell"><div class="num" id="cd-s">--</div><div class="lab">Seconds</div></div>
+    </div>
+    <div class="count-caption" id="cd-caption">Until wheels up &middot; July 30, 6:00 PM</div>
+  </div>
+  <div class="scrollcue" aria-hidden="true">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+</header>
+
+<!-- ============ ROUTE STRIP ============ -->
+<section class="route" aria-label="Route">
+  <span class="overline">The Route</span>
+  <div class="route-scroll">
+    <div class="route-track">
+      <span class="flyer" aria-hidden="true"></span>
+      <button class="stop" data-target="#top" style="--d:0s"><span class="dot"></span><span class="city">Miami</span><span class="when">Jul 30</span></button>
+      <button class="stop" data-target="#hvar" style="--d:.3s"><span class="dot"></span><span class="city">Hvar</span><span class="when">Jul 31</span></button>
+      <button class="stop" data-target="#dolomites" style="--d:.6s"><span class="dot"></span><span class="city">Dolomites</span><span class="when">Aug 4</span></button>
+      <button class="stop" data-target="#mykonos" style="--d:.9s"><span class="dot"></span><span class="city">Mykonos</span><span class="when">Aug 7</span></button>
+      <button class="stop" data-target="#bangkok" style="--d:1.2s"><span class="dot"></span><span class="city">Bangkok</span><span class="when">Aug 15</span></button>
+      <button class="stop" data-target="#phuket" style="--d:1.5s"><span class="dot"></span><span class="city">Phuket</span><span class="when">Aug 19</span></button>
+      <button class="stop" data-target="#finale" style="--d:1.8s"><span class="dot"></span><span class="city">Bangkok</span><span class="when">Aug 22</span></button>
+      <button class="stop" data-target="#end" style="--d:2.1s"><span class="dot"></span><span class="city">Miami</span><span class="when">Aug 24</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 HVAR ============ -->
+<section class="chapter" id="hvar">
+  <div class="ch-hero lb" data-cap="Hvar town and harbor from above">
+    <div class="ph" data-place="Hvar">
+      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Aerial_image_of_Hvar_%28view_from_the_south%29.jpg/1920px-Aerial_image_of_Hvar_%28view_from_the_south%29.jpg"
+           alt="Aerial view of Hvar town, harbor and fortress"
+           onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+    </div>
+    <div class="veil"></div>
+    <div class="ch-head reveal">
+      <div class="chips"><span class="chip">Jul 31 &ndash; Aug 4</span><span class="chip">4 nights</span></div>
+      <h2>Hvar</h2>
+      <div class="kicker">Lavender air, yacht harbors, and sunsets with a saxophone.</div>
+    </div>
+    <div class="ch-num" aria-hidden="true">01</div>
+  </div>
+  <div class="ch-body">
+    <div class="hotel reveal">
+      <span class="overline">Home base</span>
+      <h3>Adriana Hvar Spa</h3>
+      <p>Front-row on the Riva with a rooftop seawater pool above the harbor. Everything worth walking to is two minutes from our door, including our bed.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M3 15h18l-2 4H5l-2-4z"/><path d="M6 15V9l6-3 6 3v6"/><path d="M12 6v9"/></svg>
+        <h4>Arrival by speedboat</h4>
+        <p>Off the plane, onto the dock, straight across the Adriatic. On the island by mid-morning, hair salty before lunch.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><circle cx="17" cy="5" r="2.5"/></svg>
+        <h4>Rooftop seawater pool</h4>
+        <p>Adriana&rsquo;s rooftop pool is filled with the sea and open late, with the whole harbor glittering below.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+        <h4>Hula Hula sunsets</h4>
+        <p>Front-dock beds for the peak session: live sax riding the DJ while the sun drops into the Adriatic.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V19"/><path d="M5 12h14"/><path d="M5 12c0 4 3 7 7 7s7-3 7-7"/></svg>
+        <h4>Pakleni boat day</h4>
+        <p>Our own boat through the Pakleni islands: swim the coves, drop anchor where it&rsquo;s prettiest, long lunch at Palmizana.</p>
+      </div>
+    </div>
+    <div class="gallery reveal">
+      <div class="ph lb" data-place="Palmizana" data-cap="Yachts off Palmizana, Pakleni islands">
+        <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Palmizana_%2819229986040%29.jpg/1920px-Palmizana_%2819229986040%29.jpg" alt="Sailboats anchored at Palmizana in the Pakleni islands"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+      <div class="ph lb" data-place="Hvar" data-cap="The Riva, Hvar town">
+        <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Houses_of_Hvar_Town_%285969971072%29.jpg/1920px-Houses_of_Hvar_Town_%285969971072%29.jpg" alt="Stone houses and yachts along the Hvar waterfront"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+    </div>
+    <div class="days reveal">
+      <div class="days-title">Day by day</div>
+      <details><summary><span class="d">Fri Jul 31</span><span class="t">Arrival by sea</span></summary>
+        <p>We step off the overnight flight and onto a speedboat at the airport dock. Sixty minutes across open water, on the island by mid-morning. Pool, nap, spa. At five we decide what the night wants to be.</p></details>
+      <details><summary><span class="d">Sat Aug 1</span><span class="t">The big one</span></summary>
+        <p>Hula Hula&rsquo;s peak sunset session from front-row beds, live sax over the decks. Dinner on the harbor, then the town&rsquo;s bars until we call it.</p></details>
+      <details><summary><span class="d">Sun Aug 2</span><span class="t">Pakleni boat day</span></summary>
+        <p>A private boat through the Pakleni islands. Swim the coves, anchor where the water is bluest, and settle in for a long, lazy lunch at Palmizana. Salt in your hair, glass in hand.</p></details>
+      <details><summary><span class="d">Mon Aug 3</span><span class="t">Golden hour everything</span></summary>
+        <p>Up to the fortress while the light is soft and the town glows below. A swim at Dubovica, an afternoon in the spa, one farewell Hula Hula sunset, early to bed.</p></details>
+      <details><summary><span class="d">Tue Aug 4</span><span class="t">Dawn run</span></summary>
+        <p>A 5:45 speedboat across water like glass, sunrise coming up over the channel. Next stop: the Alps.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 DOLOMITES ============ -->
+<section class="chapter" id="dolomites">
+  <div class="ch-hero lb" data-cap="The Seceda ridgeline, Val Gardena">
+    <div class="ph" data-place="Seceda">
+      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Sweeping_Seceda_%2838225459035%29.jpg/1920px-Sweeping_Seceda_%2838225459035%29.jpg"
+           alt="The jagged Seceda ridgeline in the Dolomites"
+           onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+    </div>
+    <div class="veil"></div>
+    <div class="ch-head reveal">
+      <div class="chips"><span class="chip">Aug 4 &ndash; 7</span><span class="chip">3 nights &middot; two hotels</span></div>
+      <h2>Dolomites</h2>
+      <div class="kicker">Three days above the clouds to catch our breath.</div>
+    </div>
+    <div class="ch-num" aria-hidden="true">02</div>
+  </div>
+  <div class="ch-body">
+    <div class="hotel reveal">
+      <span class="overline">Home base</span>
+      <h3>Forestis</h3>
+      <p>Glass spa towers at 1,800 meters, pure silence, and the Odle peaks filling every window. Two nights of the best air in Europe.</p>
+      <h3>Ancora Cortina</h3>
+      <p>Then one night of alpine glamour on Corso Italia, in Cortina&rsquo;s first summer after the Olympics.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M3 19l6-11 4 7 3-5 5 9H3z"/></svg>
+        <h4>Glass towers at 1,800m</h4>
+        <p>A destination spa hanging over the valley: pools, saunas, and mountain light from dawn to dusk.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M2 20L9 6l5 8 2-3 6 9H2z"/><path d="M9 6l2-3 3 5"/></svg>
+        <h4>Seceda ridgeline</h4>
+        <p>The ridge that looks photoshopped. It isn&rsquo;t. We&rsquo;ll stand on the edge of it.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M4 15c2-1.5 4-1.5 6 0s4 1.5 6 0 3-1 4 0"/><path d="M6 15V9c0-1 .8-2 2-2h8c1.2 0 2 1 2 2v6"/><path d="M12 7v8"/></svg>
+        <h4>Lago di Braies</h4>
+        <p>Emerald water and wooden rowboats in the morning quiet, before the world wakes up.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M6 3h12l-5 8v6l3 4H8l3-4v-6L6 3z"/></svg>
+        <h4>Cortina by evening</h4>
+        <p>A scenic pass drive down through the peaks, then aperitivo hour on Corso Italia.</p>
+      </div>
+    </div>
+    <div class="gallery reveal">
+      <div class="ph lb" data-place="Lago di Braies" data-cap="Wooden boats on Lago di Braies">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1400&q=80" alt="Wooden boat gliding across the green water of Lago di Braies"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+      <div class="ph lb" data-place="Cortina" data-cap="Cortina d&rsquo;Ampezzo under the Dolomites">
+        <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Cortina_d%E2%80%99Ampezzo_Panorama.jpg/1920px-Cortina_d%E2%80%99Ampezzo_Panorama.jpg" alt="Cortina d'Ampezzo village with Dolomite peaks behind"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+    </div>
+    <div class="days reveal">
+      <div class="days-title">Day by day</div>
+      <details><summary><span class="d">Tue Aug 4</span><span class="t">Up into the pines</span></summary>
+        <p>A morning flight to Munich, then a chauffeur winds us up into the mountains. Checked in by early afternoon: spa first, then a sunset walk on the Plose.</p></details>
+      <details><summary><span class="d">Wed Aug 5</span><span class="t">Seceda</span></summary>
+        <p>Cable car to the ridgeline that doesn&rsquo;t look real. Stand on the edge of the world, take the photo, then back to the glass spa and dinner at altitude.</p></details>
+      <details><summary><span class="d">Thu Aug 6</span><span class="t">Lakes and passes</span></summary>
+        <p>Lago di Braies while the water is still a mirror, then a slow scenic drive past Misurina and the Tre Cime views, rolling into Cortina by mid-afternoon. Aperitivo on Corso Italia, dinner, one chic night at Ancora.</p></details>
+      <details><summary><span class="d">Fri Aug 7</span><span class="t">South to the Aegean</span></summary>
+        <p>An early car over the Brenner, a flight south, and by evening: Mykonos.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 MYKONOS ============ -->
+<section class="chapter" id="mykonos">
+  <div class="ch-hero lb" data-cap="The windmills above Mykonos Town">
+    <div class="ph" data-place="Mykonos">
+      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Windmills_of_Mykonos%2C_2024.jpg/1920px-Windmills_of_Mykonos%2C_2024.jpg"
+           alt="The famous windmills of Mykonos with the white town behind"
+           onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+    </div>
+    <div class="veil"></div>
+    <div class="ch-head reveal">
+      <div class="chips"><span class="chip">Aug 7 &ndash; 14</span><span class="chip">7 nights</span></div>
+      <h2>Mykonos</h2>
+      <div class="kicker">Seven nights on the island where the music never really stops.</div>
+    </div>
+    <div class="ch-num" aria-hidden="true">03</div>
+  </div>
+  <div class="ch-body">
+    <div class="hotel reveal">
+      <span class="overline">Home base</span>
+      <h3>Belvedere Mykonos</h3>
+      <p>At the top of the town: pool club days, Matsuhisa nights, a spa for the mornings after, and home is always a seven-minute downhill stroll. No taxis, no waiting, just us walking home under the stars.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M8 5v10"/><path d="M16 5v10"/><path d="M8 5c0-1.5 8-1.5 8 0"/><path d="M8 15c0 1.5 8 1.5 8 0"/><path d="M6 19h12"/><path d="M12 15v4"/></svg>
+        <h4>SantAnna, Saturday</h4>
+        <p>Francis Mercier live: djembe and percussion over the decks, dancers everywhere, sunset rolling straight into night.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="5"/><path d="M12 5v10M7.7 7.5l8.6 5M7.7 12.5l8.6-5"/><path d="M12 15v6"/><path d="M8 21h8"/></svg>
+        <h4>Cavo Paradiso, Monday</h4>
+        <p>Our table is booked at the cliff club above the sea. Robin Schulz headlines; we dance until the sky goes pale.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+        <h4>Super Paradise</h4>
+        <p>A full beach day in the bay, with the Celestial Bodies show at five and golden hour after.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M7 12c0-3 2-5 5-5s5 2 5 5"/><path d="M12 12v7"/><path d="M8 21h8"/></svg>
+        <h4>Sea Satin windmill dinner</h4>
+        <p>Seafood under the windmills that flips, around ten, into live Greek music and everyone dancing on the tables.</p>
+      </div>
+    </div>
+    <div class="gallery reveal">
+      <div class="ph lb" data-place="Little Venice" data-cap="Little Venice, Mykonos">
+        <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Little_Venice%2C_Mykonos%2C_2024.jpg/1920px-Little_Venice%2C_Mykonos%2C_2024.jpg" alt="Waves against the balconies of Little Venice, Mykonos"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+      <div class="ph lb" data-place="The night" data-cap="Lights up, hands up">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1400&q=80" alt="Crowd dancing under golden stage lights at a night club"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+      <div class="ph lb" data-place="Chora" data-cap="Whitewashed lanes of the Chora">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1601581875039-e899893d520c?auto=format&fit=crop&w=1400&q=80" alt="Whitewashed island lane with bougainvillea and cafe tables"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+    </div>
+    <div class="days reveal">
+      <div class="days-title">Day by day</div>
+      <details><summary><span class="d">Fri Aug 7</span><span class="t">Landing easy</span></summary>
+        <p>Check in at Belvedere, wander down into town, first dinner, first drink by the water, early-ish night. The week needs us rested.</p></details>
+      <details><summary><span class="d">Sat Aug 8</span><span class="t">SantAnna: Francis Mercier</span></summary>
+        <p>Live djembe and percussion over the decks, dancers, the whole pool moving as the sun drops. This is the show the island talks about all summer, and we&rsquo;re there for it.</p></details>
+      <details><summary><span class="d">Sun Aug 9</span><span class="t">Loose day</span></summary>
+        <p>Beach, long lunch, maybe absolutely nothing. The island will make suggestions and we&rsquo;ll say yes to the good ones.</p></details>
+      <details><summary><span class="d">Mon Aug 10</span><span class="t">Cavo Paradiso: Robin Schulz</span></summary>
+        <p>Our table is booked at the cliff club above Paradise. Headline set in the small hours, the sea glowing below the dance floor. We stay until the sky goes pale.</p></details>
+      <details><summary><span class="d">Tue Aug 11</span><span class="t">Repair day</span></summary>
+        <p>Hammam, sauna, cold plunge, massage. Horizontal by ten, and proud of it.</p></details>
+      <details><summary><span class="d">Wed Aug 12</span><span class="t">Super Paradise</span></summary>
+        <p>Beach beds by late morning, the Celestial Bodies show at five, golden hour in the bay, then an easy town night.</p></details>
+      <details><summary><span class="d">Thu Aug 13</span><span class="t">Sea Satin under the windmills</span></summary>
+        <p>Seafood by the water below the windmills. Around ten the live music starts and everyone, truly everyone, ends up dancing on the tables. Perfect last night.</p></details>
+      <details><summary><span class="d">Fri Aug 14</span><span class="t">Fly east</span></summary>
+        <p>One last swim, one last look at the Aegean, then wheels up. Bangkok is calling.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 BANGKOK ============ -->
+<section class="chapter" id="bangkok">
+  <div class="ch-hero lb" data-cap="King Power Mahanakhon, our pixel tower">
+    <div class="ph" data-place="Bangkok">
+      <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Maha_Nakhon_Building_07.23.jpg/1920px-Maha_Nakhon_Building_07.23.jpg"
+           alt="The pixelated King Power Mahanakhon tower rising over Bangkok"
+           onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+    </div>
+    <div class="veil"></div>
+    <div class="ch-head reveal">
+      <div class="chips"><span class="chip">Aug 15 &ndash; 19</span><span class="chip">4 nights</span></div>
+      <h2>Bangkok</h2>
+      <div class="kicker">Your city, your people, and the tallest nights in town.</div>
+    </div>
+    <div class="ch-num" aria-hidden="true">04</div>
+  </div>
+  <div class="ch-body">
+    <div class="hotel reveal">
+      <span class="overline">Home base</span>
+      <h3>The Standard, Bangkok Mahanakhon</h3>
+      <p>Big glass suites inside the pixel tower, the most striking silhouette on the skyline, with the city&rsquo;s wildest rooftops a few floors up.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.6-9-8.5C1.5 8.5 3.5 5.5 6.5 5.5c2 0 3.5 1.2 4.2 2.4l1.3 2 1.3-2c.7-1.2 2.2-2.4 4.2-2.4 3 0 5 3 3.5 6-2 3.9-9 8.5-9 8.5z"/></svg>
+        <h4>Family time</h4>
+        <p>Your people, our table, long dinners, all the stories. The middle of the trip belongs to them.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M4 21V9l4-3v15"/><path d="M10 21V4l5 3v14"/><path d="M17 21v-9l3 2v7"/><path d="M2 21h20"/></svg>
+        <h4>Sky Beach</h4>
+        <p>The highest rooftop bar in Bangkok, seventy-eight floors up, on top of our own hotel.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M6 3h12l-5 8v6l3 4H8l3-4v-6L6 3z"/></svg>
+        <h4>Thonglor crawl</h4>
+        <p>Hidden doors and listening bars, cocktails that take ten minutes to build. We go until the city says stop.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M3 8c3 2.5 6 2.5 9 0 3 2.5 6 2.5 9 0"/><path d="M4 8v5c0 5 3.5 8 8 8s8-3 8-8V8"/><circle cx="9" cy="13" r=".5"/><circle cx="15" cy="13" r=".5"/></svg>
+        <h4>Sunday cabaret</h4>
+        <p>Sequins, feathers, showtunes: Sunday night done properly, Bangkok style.</p>
+      </div>
+    </div>
+    <div class="gallery reveal">
+      <div class="ph lb" data-place="Bangkok nights" data-cap="Neon nights, old Bangkok">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=1400&q=80" alt="Tuk-tuk under neon signs on a Bangkok street at night"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+      <div class="ph lb" data-place="Bangkok" data-cap="Temples between the towers">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1563492065599-3520f775eeed?auto=format&fit=crop&w=1400&q=80" alt="Golden Thai temple under a blue sky in Bangkok"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+    </div>
+    <div class="days reveal">
+      <div class="days-title">Day by day</div>
+      <details><summary><span class="d">Sat Aug 15</span><span class="t">Landing day</span></summary>
+        <p>Touch down midday, up the pixel tower, and a gentle first night with the whole city glowing below the glass.</p></details>
+      <details><summary><span class="d">Sun Aug 16</span><span class="t">Family Sunday</span></summary>
+        <p>Your people all day, every dish on the table. Then sequins: Sunday cabaret to end the night laughing.</p></details>
+      <details><summary><span class="d">Mon Aug 17</span><span class="t">Sky Beach</span></summary>
+        <p>Family time by day. At night we ride the elevator to the highest rooftop bar in Bangkok, right upstairs from our room.</p></details>
+      <details><summary><span class="d">Tue Aug 18</span><span class="t">Thonglor crawl</span></summary>
+        <p>Hidden cocktail rooms, one after another, with late-night noodles somewhere in the middle. No plan past the second bar.</p></details>
+      <details><summary><span class="d">Wed Aug 19</span><span class="t">Hop south</span></summary>
+        <p>A short flight and we trade skyline for sea.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 PHUKET ============ -->
+<section class="chapter" id="phuket">
+  <div class="ch-hero lb" data-cap="Pool over the Andaman">
+    <div class="ph" data-place="Phuket">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=1800&q=80"
+           alt="Infinity pool overlooking the sea at a tropical resort"
+           onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+    </div>
+    <div class="veil"></div>
+    <div class="ch-head reveal">
+      <div class="chips"><span class="chip">Aug 19 &ndash; 22</span><span class="chip">3 nights</span></div>
+      <h2>Phuket</h2>
+      <div class="kicker">A villa on the cape, a pool of our own, the Andaman all around.</div>
+    </div>
+    <div class="ch-num" aria-hidden="true">05</div>
+  </div>
+  <div class="ch-body">
+    <div class="hotel reveal">
+      <span class="overline">Home base</span>
+      <h3>Sri Panwa &middot; Pool Villa</h3>
+      <p>A private pool villa on the tip of Cape Panwa, jungle behind us, sea in front, and nobody else&rsquo;s schedule but ours.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
+        <h4>Private pool villa</h4>
+        <p>The pool is ours alone: morning laps, midnight swims, breakfast at the edge of it.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M4 16h16"/><path d="M6 16a6 6 0 0 1 12 0"/><path d="M12 4v2M5 7l1.5 1.5M19 7l-1.5 1.5"/><path d="M2 20h20"/></svg>
+        <h4>Baba Nest sunset</h4>
+        <p>The famous rooftop deck: cushions, a reflecting pool, water on every side, sky on fire.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M3 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><path d="M7 16V9c0-2 1-4 3-5"/><path d="M14 16V7c0-2 1.5-3.5 3-4"/><path d="M7 12h7"/></svg>
+        <h4>Phang Nga Bay</h4>
+        <p>A boat day among the limestone karsts: jade water, hidden lagoons, lunch afloat.</p>
+      </div>
+    </div>
+    <div class="gallery reveal">
+      <div class="ph lb" data-place="Phang Nga" data-cap="Limestone karsts, Phang Nga Bay">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=1400&q=80" alt="Turquoise lagoon surrounded by limestone karst cliffs"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+      <div class="ph lb" data-place="Andaman" data-cap="Longtails on the Andaman">
+        <img loading="lazy" src="https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1400&q=80" alt="Longtail boats on a beach beneath limestone cliffs in Thailand"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+    </div>
+    <div class="days reveal">
+      <div class="days-title">Day by day</div>
+      <details><summary><span class="d">Wed Aug 19</span><span class="t">Villa mode</span></summary>
+        <p>Forty minutes from the airport to Cape Panwa. Keys to a private pool villa, and the Andaman does the rest.</p></details>
+      <details><summary><span class="d">Thu Aug 20</span><span class="t">Baba Nest</span></summary>
+        <p>Slow pool morning, spa afternoon, then sunset on the famous rooftop deck with water on every side.</p></details>
+      <details><summary><span class="d">Fri Aug 21</span><span class="t">Phang Nga Bay</span></summary>
+        <p>A boat day among the karsts: swim the lagoons, drift past the towers, eat lunch on the water.</p></details>
+      <details><summary><span class="d">Sat Aug 22</span><span class="t">Back to Bangkok</span></summary>
+        <p>One more villa morning, one more swim, then the short hop north for the finale.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 BANGKOK FINALE ============ -->
+<section class="chapter" id="finale">
+  <div class="ch-hero lb" data-cap="One last big night">
+    <div class="ph" data-place="The last night">
+      <img loading="lazy" src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1800&q=80"
+           alt="Confetti falling over a crowd at a night event"
+           onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+    </div>
+    <div class="veil"></div>
+    <div class="ch-head reveal">
+      <div class="chips"><span class="chip">Aug 22 &ndash; 24</span><span class="chip">2 nights</span></div>
+      <h2>Bangkok, <em style="font-style:italic;font-weight:600;color:var(--gold-hi)">the encore</em></h2>
+      <div class="kicker">We end it the way we started it: dancing.</div>
+    </div>
+    <div class="ch-num" aria-hidden="true">06</div>
+  </div>
+  <div class="ch-body">
+    <div class="hotel reveal">
+      <span class="overline">Home base</span>
+      <h3>The Standard, Bangkok Mahanakhon</h3>
+      <p>Back to our tower for the encore. Same glass suite energy, one more skyline weekend.</p>
+    </div>
+    <div class="cards">
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/><path d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/></svg>
+        <h4>One last big night</h4>
+        <p>Saturday in Bangkok, dressed up, just us, all in. The kind of night we&rsquo;ll be retelling at dinner parties for years.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="4"/><path d="M12 2v3M4.2 6.2l2.1 2.1M2 13h3M19 13h3M17.7 8.3l2.1-2.1"/><path d="M5 21h14"/></svg>
+        <h4>Lazy Sunday</h4>
+        <p>Sleep in, slow breakfast, one more rooftop, long goodbyes with the family.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M2 16l20-7-9 9-2-4-4-2 15-3"/><path d="M11 14l-2 6"/></svg>
+        <h4>Home</h4>
+        <p>The long flight west with the story of the summer and a camera roll we&rsquo;ll never fully sort.</p>
+      </div>
+    </div>
+    <div class="gallery reveal">
+      <div class="ph lb" data-place="Bangkok" data-cap="The view from the top of our tower">
+        <img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Bangkok_skyline_view_from_Mahanakhon_Tower.jpg/1920px-Bangkok_skyline_view_from_Mahanakhon_Tower.jpg" alt="Panoramic view of Bangkok from the top of Mahanakhon tower"
+             onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+      </div>
+    </div>
+    <div class="days reveal">
+      <div class="days-title">Day by day</div>
+      <details><summary><span class="d">Sat Aug 22</span><span class="t">The last big night</span></summary>
+        <p>Land by early afternoon, rest, then out: dressed up, somewhere with music, staying until we&rsquo;ve earned the sunrise.</p></details>
+      <details><summary><span class="d">Sun Aug 23</span><span class="t">Lazy Sunday</span></summary>
+        <p>Sleep in. Slow breakfast. One more rooftop hour. Family farewells and a late checkout.</p></details>
+      <details><summary><span class="d">Mon Aug 24</span><span class="t">Home</span></summary>
+        <p>Wheels up in the small hours, chasing the sun west, home to Miami by afternoon.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLOSING ============ -->
+<section class="closing" id="end">
+  <div class="ph" data-place="Us">
+    <img loading="lazy" src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=1800&q=80"
+         alt="Couple reaching for each other on bicycles at sunset"
+         onerror="this.onerror=null;this.closest('.ph').classList.add('noimg');this.remove()">
+  </div>
+  <div class="veil"></div>
+  <div class="inner reveal">
+    <span class="overline">The whole point</span>
+    <h2 style="margin-top:16px">22 nights.<br>4 countries.<br><em>Just us.</em></h2>
+    <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.3-10.4-9.8C-.2 7.6 2.3 4 5.9 4c2.3 0 4.1 1.3 5 3l1.1 1.9L13.1 7c.9-1.7 2.7-3 5-3 3.6 0 6.1 3.6 4.3 7.2C20 15.7 12 21 12 21z"/></svg>
+    <div class="sig">I can&rsquo;t wait. Love, M.</div>
+  </div>
+</section>
+
+<footer>
+  <p>
+    Photography: Wikimedia Commons contributors
+    <a href="https://commons.wikimedia.org/wiki/File:Sunset_of_Mykonos.jpg">Roberto Faccenda</a> (CC BY-SA 2.0),
+    <a href="https://commons.wikimedia.org/wiki/File:Aerial_image_of_Hvar_(view_from_the_south).jpg">Carsten Steger</a> (CC BY-SA 4.0),
+    <a href="https://commons.wikimedia.org/wiki/File:Houses_of_Hvar_Town_(5969971072).jpg">Alex Proimos</a> (CC BY 2.0),
+    <a href="https://commons.wikimedia.org/wiki/File:Palmizana_(19229986040).jpg">sailn1</a> (CC BY 2.0),
+    <a href="https://commons.wikimedia.org/wiki/File:Sweeping_Seceda_(38225459035).jpg">mendhak</a> (CC BY-SA 2.0),
+    <a href="https://commons.wikimedia.org/wiki/File:Cortina_d%E2%80%99Ampezzo_Panorama.jpg">Soluvo</a> (CC BY-SA 4.0),
+    <a href="https://commons.wikimedia.org/wiki/File:Windmills_of_Mykonos,_2024.jpg">Julian Lupyan</a> (CC0),
+    <a href="https://commons.wikimedia.org/wiki/File:Little_Venice,_Mykonos,_2024.jpg">Julian Lupyan</a> (CC0),
+    <a href="https://commons.wikimedia.org/wiki/File:Maha_Nakhon_Building_07.23.jpg">Supanut Arunoprayote</a> (CC BY 4.0),
+    <a href="https://commons.wikimedia.org/wiki/File:Bangkok_skyline_view_from_Mahanakhon_Tower.jpg">Bigcitydata</a> (CC BY 4.0),
+    and photographers on <a href="https://unsplash.com">Unsplash</a>.
+    Built with love, July 2026.
+  </p>
+</footer>
+
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" id="lb-close" aria-label="Close">&times;</button>
+  <img id="lb-img" src="" alt="">
+  <div class="cap" id="lb-cap"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- countdown to Jul 30 2026, 6:00 PM ET ---------- */
+  var target = new Date('2026-07-30T18:00:00-04:00').getTime();
+  var elD = document.getElementById('cd-d'),
+      elH = document.getElementById('cd-h'),
+      elM = document.getElementById('cd-m'),
+      elS = document.getElementById('cd-s'),
+      cap = document.getElementById('cd-caption');
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var diff = target - Date.now();
+    if (diff <= 0) {
+      elD.textContent = '00'; elH.textContent = '00';
+      elM.textContent = '00'; elS.textContent = '00';
+      cap.textContent = 'Wheels up. It’s happening.';
+      return;
+    }
+    var s = Math.floor(diff / 1000);
+    elD.textContent = pad(Math.floor(s / 86400));
+    elH.textContent = pad(Math.floor(s % 86400 / 3600));
+    elM.textContent = pad(Math.floor(s % 3600 / 60));
+    elS.textContent = pad(s % 60);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ---------- route strip + dot nav scrolling ---------- */
+  function goTo(sel){
+    var el = document.querySelector(sel);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  document.querySelectorAll('.stop').forEach(function(btn){
+    btn.addEventListener('click', function(){ goTo(btn.getAttribute('data-target')); });
+  });
+  document.querySelectorAll('.dots a').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      goTo(a.getAttribute('href'));
+    });
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var revealIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) {
+        en.target.classList.add('in');
+        revealIO.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function(el){ revealIO.observe(el); });
+
+  /* ---------- active section dot ---------- */
+  var sections = ['top','hvar','dolomites','mykonos','bangkok','phuket','finale','end'];
+  var dotFor = {};
+  document.querySelectorAll('.dots a').forEach(function(a){ dotFor[a.getAttribute('data-sec')] = a; });
+  var secIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (en.isIntersecting) {
+        sections.forEach(function(id){ if (dotFor[id]) dotFor[id].classList.remove('on'); });
+        var d = dotFor[en.target.id];
+        if (d) d.classList.add('on');
+      }
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  sections.forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) secIO.observe(el);
+  });
+
+  /* ---------- lightbox ---------- */
+  var lb = document.getElementById('lightbox'),
+      lbImg = document.getElementById('lb-img'),
+      lbCap = document.getElementById('lb-cap'),
+      lbClose = document.getElementById('lb-close');
+  function openLB(src, alt, cap){
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lbCap.textContent = cap || '';
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLB(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.lb').forEach(function(holder){
+    holder.addEventListener('click', function(){
+      var img = holder.querySelector('img');
+      if (!img) return;
+      openLB(img.currentSrc || img.src, img.alt, holder.getAttribute('data-cap'));
+    });
+  });
+  lb.addEventListener('click', function(e){ if (e.target !== lbImg) closeLB(); });
+  lbClose.addEventListener('click', closeLB);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeLB(); });
+})();
+</script>
+</body>
+</html>
